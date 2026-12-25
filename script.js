@@ -300,21 +300,38 @@ function currentPageIndex() {
 }
 
 function coverPage() {
+  const coverProjectLinks = projects.map(project => {
+    const pageIndex = project.id + 1;
+    const isViewed = viewedPages.has(pageIndex);
+    return `<a class="cover-project-card" href="#trang-${pageIndex}">
+      <span class="cover-project-number">0${project.id}</span>
+      <span class="cover-project-copy">
+        <strong class="cover-project-title">${escapeHtml(project.title)}</strong>
+        <span class="cover-project-tools">${escapeHtml(project.tools.join(" · "))}</span>
+      </span>
+      <span class="cover-project-check"${isViewed ? ' aria-label="Đã xem"' : ' aria-hidden="true"'}>${isViewed ? "✓" : ""}</span>
+    </a>`;
+  }).join("");
   return `<article class="page-sheet cover-page">
     ${pageDecoration()}
     <div class="cover-content">
-      <span class="cover-monogram" aria-hidden="true"><img src="assets/label-cover.svg" alt=""><span>LC</span></span>
-      <div class="eyebrow vintage-label plain-label">HỒ SƠ HỌC TẬP</div>
-      <h1 class="cover-title">Digital<br>Portfolio</h1>
-      <p class="cover-subtitle course-label">${escapeHtml(courseTitle)}</p>
-      <div class="cover-rule"></div>
-      <section class="student-card" aria-label="Thông tin sinh viên">
-        <div class="student-field"><span>Họ và tên</span><strong>Hà Thị Linh Chi</strong></div>
-        <div class="student-field"><span>Mã số sinh viên</span><strong>25031167</strong></div>
-        <div class="student-field"><span>Lớp</span><strong>K70 Nhật Bản học</strong></div>
-        <div class="student-field course-code-field"><span>Mã lớp học phần</span><strong>VNU1001 QHX1</strong></div>
-        <div class="student-field"><span>Đơn vị</span><strong>USSH - ĐHQGHN</strong></div>
-      </section>
+      <div class="cover-intro">
+        <span class="cover-monogram" aria-hidden="true"><img src="assets/label-cover.svg" alt=""><span>LC</span></span>
+        <div class="eyebrow vintage-label plain-label">HỒ SƠ HỌC TẬP</div>
+        <h1 class="cover-title">Digital<br>Portfolio</h1>
+        <p class="cover-subtitle course-label">${escapeHtml(courseTitle)}</p>
+        <div class="cover-rule"></div>
+        <section class="student-card" aria-label="Thông tin sinh viên">
+          <div class="student-field"><span>Họ và tên</span><strong>Hà Thị Linh Chi</strong></div>
+          <div class="student-field"><span>Mã số sinh viên</span><strong>25031167</strong></div>
+          <div class="student-field"><span>Lớp</span><strong>K70 Nhật Bản học</strong></div>
+          <div class="student-field course-code-field"><span>Mã lớp học phần</span><strong>VNU1001 QHX1</strong></div>
+          <div class="student-field"><span>Đơn vị</span><strong>USSH - ĐHQGHN</strong></div>
+        </section>
+      </div>
+      <nav class="cover-project-grid" aria-label="Sáu bài thực hành">
+        ${coverProjectLinks}
+      </nav>
       <div class="cover-actions">
         <a class="primary-button" href="#trang-1">Lật mở Portfolio <span aria-hidden="true">→</span></a>
       </div>
@@ -363,18 +380,19 @@ function previewText(value, limit = 86) {
   return `${excerpt.slice(0, wordBoundary > 0 ? wordBoundary : limit).trimEnd()}…`;
 }
 
-function renderDetailCard(title, preview, content, className = "") {
-  return `<details class="content-card ${className}">
-    <summary>
+function renderDetailCard(projectId, renderId, key, title, preview, content, className = "") {
+  const panelId = `${renderId}-project-${projectId}-${key}`;
+  return `<section class="content-card ${className}" id="${panelId}" data-section-panel="${key}">
+    <button class="content-card-toggle" type="button" aria-expanded="true" aria-controls="${panelId}-body">
       <span class="content-card-title" role="heading" aria-level="3">${escapeHtml(title)}</span>
       <span class="card-teaser">${escapeHtml(preview)}</span>
       <span class="details-prompt"><span class="details-open-label">Xem chi tiết</span><span class="details-close-label">Thu gọn</span></span>
-    </summary>
-    <div class="content-card-body">${content}</div>
-  </details>`;
+    </button>
+    <div class="content-card-body" id="${panelId}-body">${content}</div>
+  </section>`;
 }
 
-function renderProject(project) {
+function renderProject(project, renderId = "live") {
   const kpis = [
     { label: "Bài thực hành", value: `0${project.id}` },
     { label: "Công cụ chính", value: project.tools.join(" · ") },
@@ -387,40 +405,70 @@ function renderProject(project) {
     <span class="kpi-label">${escapeHtml(item.label)}</span>
     <strong class="kpi-value">${escapeHtml(item.value)}</strong>
   </div>`).join("");
-  const principles = project.principles
-    ? renderDetailCard(
-      "6 nguyên tắc cá nhân",
-      previewText(project.principles.slice(0, 2).join(" · ")),
-      renderList(project.principles, true)
-    )
-    : "";
-  return `<article class="page-sheet" data-project-id="${project.id}">
+  const sections = [
+    {
+      key: "objective",
+      title: "Mục tiêu",
+      preview: project.objective,
+      content: `<p class="project-summary-callout"><strong>ĐIỂM CỐT LÕI</strong> · ${escapeHtml(project.takeaway)}</p><p class="project-summary">${escapeHtml(project.lead)}</p><p>${escapeHtml(project.objective)}</p>`
+    },
+    {
+      key: "method",
+      title: "Cách thực hiện",
+      preview: project.method[0],
+      content: renderList(project.method, true)
+    },
+    {
+      key: "results",
+      title: "Kết quả",
+      preview: project.results[0],
+      content: `${renderList(project.results, false)}${project.principles
+        ? `<h3 class="principles-heading">6 nguyên tắc cá nhân</h3>${renderList(project.principles, true)}`
+        : ""}`
+    },
+    {
+      key: "reflection",
+      title: "Điều mình rút ra",
+      preview: project.takeaway,
+      content: `<p>${escapeHtml(project.reflection)}</p>`,
+      className: "reflection-card"
+    }
+  ];
+  const sectionMarkup = sections.map(section => renderDetailCard(
+    project.id,
+    renderId,
+    section.key,
+    section.title,
+    previewText(section.preview),
+    section.content,
+    section.className || ""
+  )).join("");
+  return `<article class="page-sheet project-page" data-project-id="${project.id}">
     ${pageDecoration()}
-    <figure class="project-illustration">
-      <img src="${escapeHtml(project.illustration)}" alt="${escapeHtml(project.illustrationAlt)}" width="800" height="300" loading="lazy" decoding="async">
-    </figure>
-    <div class="page-kicker"><span class="eyebrow">TRANG 0${project.id + 1} · BÀI 0${project.id}</span><span>Hà Thị Linh Chi</span></div>
-    <div class="project-kpis" aria-label="Điểm nổi bật">${kpiMarkup}</div>
-    <header class="project-heading">
-      <span class="project-stamp"><span class="number-badge" aria-label="Bài ${project.id}">0${project.id}</span></span>
-      <div><h1 class="project-title">${escapeHtml(project.title)}</h1><div class="tag-list">${project.tags.map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}</div></div>
-    </header>
-    <p class="project-lead">${escapeHtml(project.lead)}</p>
-    <aside class="tldr-callout" aria-label="Điểm cốt lõi">
-      <span class="tldr-label"><span aria-hidden="true">✦</span> ĐIỂM CỐT LÕI</span>
-      <p>${escapeHtml(project.takeaway)}</p>
-    </aside>
-    <div class="project-sections">
-      ${renderDetailCard("Mục tiêu", previewText(project.objective), `<p>${escapeHtml(project.objective)}</p>`)}
-      ${renderDetailCard("Cách thực hiện", previewText(project.method[0]), renderList(project.method, true))}
-      ${renderDetailCard("Kết quả", previewText(project.results[0]), renderList(project.results, false))}
-      ${principles}
-      ${renderDetailCard("Điều mình rút ra", project.takeaway, `<p>${escapeHtml(project.reflection)}</p>`, "reflection-card")}
+    <div class="project-left">
+      <div class="page-kicker project-kicker"><span class="eyebrow">TRANG 0${project.id + 1} · BÀI 0${project.id}</span><span>Hà Thị Linh Chi</span></div>
+      <header class="project-heading">
+        <span class="project-stamp"><span class="number-badge" aria-label="Bài ${project.id}">0${project.id}</span></span>
+        <div><h1 class="project-title">${escapeHtml(project.title)}</h1><div class="tag-list">${project.tags.map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}</div></div>
+      </header>
+      <figure class="project-illustration">
+        <img src="${escapeHtml(project.illustration)}" alt="${escapeHtml(project.illustrationAlt)}" width="800" height="300" loading="lazy" decoding="async">
+      </figure>
+      <div class="project-kpis" aria-label="Điểm nổi bật">${kpiMarkup}</div>
+      <div class="report-actions" data-report-project="${project.id}">
+        <a class="report-link" href="${escapeHtml(project.document)}" target="_blank" rel="noopener">Xem bài làm ↗</a>
+        <a class="report-link" href="${escapeHtml(project.document)}" download="bai-${project.id}.docx">Tải bài làm ↓</a>
+      </div>
     </div>
-    <div class="report-actions" data-report-project="${project.id}">
-      <a class="report-link" href="${escapeHtml(project.document)}" target="_blank" rel="noopener">Xem bài làm ↗</a>
-      <a class="report-link" href="${escapeHtml(project.document)}" download="bai-${project.id}.docx">Tải bài làm ↓</a>
-    </div>
+    <section class="project-right" aria-label="Nội dung bài thực hành">
+      <aside class="tldr-callout" aria-label="Điểm cốt lõi">
+        <span class="tldr-label"><span aria-hidden="true">✦</span> ĐIỂM CỐT LÕI</span>
+        <p>${escapeHtml(project.takeaway)}</p>
+      </aside>
+      <div class="project-sections">
+        ${sectionMarkup}
+      </div>
+    </section>
   </article>`;
 }
 
@@ -461,10 +509,13 @@ function renderPrintBook() {
   printBook.innerHTML = [
     coverPage(),
     openingPage(),
-    ...projects.map(renderProject),
+    ...projects.map(project => renderProject(project, "print")),
     summaryPage()
   ].join("");
-  printBook.querySelectorAll("details").forEach(detail => { detail.open = true; });
+  printBook.querySelectorAll(".content-card-toggle").forEach(toggle => {
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.nextElementSibling.hidden = false;
+  });
 }
 
 function pageMarkup(index) {
@@ -596,6 +647,16 @@ if (!/^#trang-[0-8]$/.test(window.location.hash)) {
 }
 renderToc();
 renderCurrentPage();
+
+stage.addEventListener("click", event => {
+  if (!(event.target instanceof Element)) return;
+  const detailToggle = event.target.closest(".content-card-toggle");
+  if (detailToggle) {
+    const isExpanded = detailToggle.getAttribute("aria-expanded") !== "true";
+    detailToggle.setAttribute("aria-expanded", String(isExpanded));
+    document.getElementById(detailToggle.getAttribute("aria-controls")).hidden = !isExpanded;
+  }
+});
 
 function updateThemeButton() {
   const isDark = document.body.dataset.theme === "dark";
