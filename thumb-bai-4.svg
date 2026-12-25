@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-labelledby="title desc">
+  <title id="title">Sơ đồ cộng tác nhóm</title>
+  <desc id="desc">Các thành viên phối hợp quanh bảng Kanban bốn cột.</desc>
+  <rect width="800" height="300" rx="24" fill="#fff9e6"/>
+  <path d="M109 236c22-45 56-67 101-67s79 22 101 67" fill="#c7d4be" stroke="#5b5332" stroke-width="4"/>
+  <path d="M488 236c22-45 56-67 101-67s79 22 101 67" fill="#dce5d3" stroke="#5b5332" stroke-width="4"/>
+  <circle cx="210" cy="111" r="34" fill="#e5b23a" stroke="#5b5332" stroke-width="4"/>
+  <circle cx="589" cy="111" r="34" fill="#6e88a8" stroke="#5b5332" stroke-width="4"/>
+  <rect x="270" y="61" width="260" height="181" rx="16" fill="#fff5d9" stroke="#5b5332" stroke-width="5"/>
+  <path d="M270 105h260" stroke="#5b5332" stroke-width="4"/>
+  <path d="M335 105v137m65-137v137m65-137v137" stroke="#8b6a3e" stroke-width="3" stroke-dasharray="5 7"/>
+  <rect x="288" y="77" width="28" height="13" rx="6" fill="#e5b23a"/>
+  <rect x="352" y="77" width="28" height="13" rx="6" fill="#c7d4be"/>
+  <rect x="417" y="77" width="28" height="13" rx="6" fill="#6e88a8"/>
+  <rect x="482" y="77" width="28" height="13" rx="6" fill="#8b6a3e"/>
+  <g fill="#fff9e6" stroke="#8b6a3e" stroke-width="3">
+    <rect x="286" y="120" width="37" height="28" rx="5"/>
+    <rect x="350" y="128" width="37" height="28" rx="5"/>
+    <rect x="415" y="118" width="37" height="28" rx="5"/>
+    <rect x="480" y="132" width="37" height="28" rx="5"/>
+  </g>
+  <path d="M246 129h21m267 0h21" stroke="#6e88a8" stroke-linecap="round" stroke-width="5"/>
+</svg>

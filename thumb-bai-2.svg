@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-labelledby="title desc">
+  <title id="title">Tìm kiếm tri thức dưới cổng torii</title>
+  <desc id="desc">Núi Phú Sĩ, mặt trời vàng và cổng torii bên triền đồi.</desc>
+  <rect width="800" height="300" rx="24" fill="#fff9e6"/>
+  <circle cx="618" cy="88" r="51" fill="#e5b23a" opacity=".78"/>
+  <path d="m217 232 170-168 171 168z" fill="#c7d4be" stroke="#5b5332" stroke-width="4" stroke-linejoin="round"/>
+  <path d="m342 109 45-45 47 46-22-8-25 15-22-15z" fill="#fff9e6"/>
+  <path d="M0 223c129-39 219-21 321 17s198 28 300-9 130-37 179-26v95H0z" fill="#d9dfc7"/>
+  <path d="M0 255c142-28 254-16 371 12s253 11 429-22v55H0z" fill="#b9c8ab"/>
+  <circle cx="143" cy="145" r="38" fill="#fff9e6" fill-opacity=".9" stroke="#6e88a8" stroke-width="9"/>
+  <path d="m171 173 37 42m-47-69 13 13 25-29" fill="none" stroke="#6e88a8" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <g fill="#6e88a8" stroke="#5b5332" stroke-width="5" stroke-linejoin="round">
+    <path d="M523 150h162l-15 16H538z"/>
+    <path d="M534 178h140l-12 14H546z"/>
+    <path d="M548 192h15v78h-15zm87 0h15v78h-15z"/>
+  </g>
+  <path d="M537 151c-12-12-26-15-41-9m175-7c10-10 21-13 34-9" fill="none" stroke="#8b6a3e" stroke-linecap="round" stroke-width="4"/>
+  <path d="M118 116c12-20 24-20 36 0m-18-18v37m457 93c12-20 24-20 36 0m-18-18v37" fill="none" stroke="#5d7a53" stroke-linecap="round" stroke-width="5"/>
+</svg>

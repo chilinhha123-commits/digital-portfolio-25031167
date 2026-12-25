@@ -188,6 +188,21 @@ function escapeHtml(value) {
   })[character]);
 }
 
+document.addEventListener("error", event => {
+  const image = event.target;
+  if (!(image instanceof HTMLImageElement) || !image.getAttribute("src")?.startsWith("assets/")) return;
+
+  const illustration = image.closest(".project-illustration");
+  if (illustration) {
+    illustration.remove();
+    return;
+  }
+
+  image.hidden = true;
+  const tocVisual = image.closest(".toc-visual");
+  if (tocVisual) tocVisual.hidden = true;
+}, true);
+
 function pageDecoration() {
   return `<svg class="page-decoration" viewBox="0 0 760 790" preserveAspectRatio="none" role="presentation" aria-hidden="true" focusable="false">
     <g class="decoration-frame">

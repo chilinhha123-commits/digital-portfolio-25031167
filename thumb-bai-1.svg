@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-labelledby="title desc">
+  <title id="title">Quản lý tệp trên nền mây</title>
+  <desc id="desc">Thư mục vàng giữa những dải mây và đồi xanh rêu.</desc>
+  <rect width="800" height="300" rx="24" fill="#fff9e6"/>
+  <circle cx="650" cy="85" r="43" fill="#e5b23a" opacity=".7"/>
+  <path d="M0 205c84-49 151-50 229-7s157 44 236 5 155-49 335-1v98H0z" fill="#c7d4be"/>
+  <path d="M0 236c116-44 206-24 307 3s194 12 280-19 148-26 213-6v86H0z" fill="#d9dfc7"/>
+  <g fill="#fff9e6" stroke="#8b6a3e" stroke-width="4">
+    <path d="M111 127c0-21 17-38 38-38 14 0 26 7 33 18 6-6 14-10 24-10 19 0 34 15 34 34 16 2 28 15 28 31 0 17-14 31-31 31H138c-17 0-31-14-31-31 0-15 10-28 24-32z"/>
+    <path d="M495 146c0-16 13-29 29-29 11 0 20 5 25 14 5-5 11-8 18-8 15 0 27 12 27 27 12 2 22 12 22 25 0 14-11 25-25 25h-80c-14 0-25-11-25-25 0-12 8-22 19-25z"/>
+  </g>
+  <path d="M329 117h72l21 22h94v90H329z" fill="#e5b23a" stroke="#5b5332" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M329 145h187l-18 84H329z" fill="#f2cf72" stroke="#5b5332" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M364 173h112M364 194h75" fill="none" stroke="#8b6a3e" stroke-linecap="round" stroke-width="7"/>
+  <path d="M284 93c9-18 20-27 34-29m198 176c9 15 20 22 33 23" fill="none" stroke="#6e88a8" stroke-linecap="round" stroke-width="6"/>
+</svg>

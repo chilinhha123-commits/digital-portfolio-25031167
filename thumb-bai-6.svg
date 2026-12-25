@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-labelledby="title desc">
+  <title id="title">Tia sáng AI có trách nhiệm</title>
+  <desc id="desc">Mạch trí tuệ nhân tạo nằm trong vòng bảo hộ, tỏa tia sáng vàng.</desc>
+  <rect width="800" height="300" rx="24" fill="#fff9e6"/>
+  <circle cx="400" cy="150" r="118" fill="#f9e8b8"/>
+  <g stroke="#e5b23a" stroke-linecap="round" stroke-width="8">
+    <path d="M400 29V9m0 282v-20M279 150h-25m292 0h-25M315 65l-18-18m206 206-18-18m0-170 18-18M297 253l18-18"/>
+  </g>
+  <path d="M400 68c31 19 61 24 90 24v61c0 57-34 93-90 121-56-28-90-64-90-121V92c29 0 59-5 90-24z" fill="#dce5d3" stroke="#5b5332" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="354" y="116" width="92" height="70" rx="14" fill="#fff9e6" stroke="#6e88a8" stroke-width="6"/>
+  <path d="M376 139h12m24 0h12m-48 24h12m24 0h12M400 105v11m0 70v11m-57-46h11m92 0h11" stroke="#6e88a8" stroke-linecap="round" stroke-width="6"/>
+  <circle cx="400" cy="151" r="11" fill="#e5b23a" stroke="#5b5332" stroke-width="3"/>
+  <path d="M120 101c5 16 10 21 26 26-16 5-21 10-26 26-5-16-10-21-26-26 16-5 21-10 26-26zm558 58c4 12 8 16 20 20-12 4-16 8-20 20-4-12-8-16-20-20 12-4 16-8 20-20z" fill="#e5b23a"/>
+  <path d="M173 226c18-22 39-24 62-7m373-138c14-16 31-18 49-6" fill="none" stroke="#5d7a53" stroke-linecap="round" stroke-width="6"/>
+</svg>
