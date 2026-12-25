@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7eed8">
+  <meta name="description" content="Digital Portfolio của Hà Thị Linh Chi cho học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo.">
+  <title>Hà Thị Linh Chi | Digital Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <a class="skip-link" href="#page-stage">Đến nội dung portfolio</a>
+  <header class="topbar">
+    <a class="topbar-brand" href="#trang-0" aria-label="Về bìa portfolio">
+      <span class="brand-mark">LC</span>
+      <span>Hà Thị Linh Chi<small>Digital Portfolio · 25031167</small></span>
+    </a>
+    <div class="topbar-actions">
+      <button class="control-button" id="toc-open" type="button" aria-controls="toc-drawer" aria-expanded="false">
+        <span aria-hidden="true">☷</span><span>Mục lục</span>
+      </button>
+      <button class="control-button" id="theme-toggle" type="button" aria-label="Bật chế độ tối">
+        <span aria-hidden="true">◐</span><span id="theme-label">Sáng</span>
+      </button>
+      <button class="control-button music-button" id="music-toggle" type="button" aria-label="Phát nhạc">
+        <span aria-hidden="true">♫</span><span id="music-label">Nhạc</span><span class="track-name">Ambient</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="book-stage" id="book-stage">
+    <main id="page-stage" class="page-stage" tabindex="-1" aria-live="polite"></main>
+  </div>
+  <div id="print-book" class="print-book" aria-hidden="true"></div>
+  <nav class="pagination" aria-label="Điều hướng trang">
+    <a class="pagination-link" id="page-previous" href="#trang-0" aria-label="Trang trước"><span aria-hidden="true">←</span> Trang trước</a>
+    <span class="page-indicator" id="page-indicator" aria-label="Trang hiện tại" aria-live="polite">Trang 1 / 9</span>
+    <a class="pagination-link" id="page-next" href="#trang-1" aria-label="Trang sau">Trang sau <span aria-hidden="true">→</span></a>
+  </nav>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="toc-drawer" id="toc-drawer" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow vintage-label">DIGITAL PORTFOLIO</span>
+        <h2 id="drawer-title">Mục lục & Hồ sơ</h2>
+      </div>
+      <button class="close-button" id="toc-close" type="button" aria-label="Đóng mục lục">×</button>
+    </div>
+    <section class="profile-card" aria-label="Hồ sơ sinh viên">
+      <span class="avatar" aria-hidden="true">C</span>
+      <div><strong>Hà Thị Linh Chi</strong><span>25031167 · K70 Nhật Bản học</span><span>VNU1001 QHX1</span><span>USSH - ĐHQGHN</span></div>
+    </section>
+    <section class="reading-progress" aria-label="Tiến độ đọc">
+      <div class="progress-copy"><span>Tiến độ portfolio</span><strong id="progress-count">Đã xem 0/9 trang</strong></div>
+      <div class="progress-track" role="progressbar" aria-label="Số trang portfolio đã xem" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><span id="progress-fill"></span></div>
+    </section>
+    <nav class="toc-list" id="toc-list" aria-label="Các trang portfolio"></nav>
+  </aside>
+
+</body>
+</html>

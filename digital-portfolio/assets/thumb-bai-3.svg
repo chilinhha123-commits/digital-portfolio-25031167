@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-labelledby="title desc">
+  <title id="title">Bong bóng prompt</title>
+  <desc id="desc">Bong bóng hội thoại với ký hiệu câu lệnh và gợi ý học tập.</desc>
+  <rect width="800" height="300" rx="24" fill="#fff9e6"/>
+  <path d="M143 68h315c23 0 41 18 41 41v81c0 23-18 41-41 41H252l-62 38v-38h-47c-23 0-41-18-41-41v-81c0-23 18-41 41-41z" fill="#f9e8b8" stroke="#5b5332" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m226 126-26 25 26 25m119-50 26 25-26 25m-36-65-24 80" fill="none" stroke="#6e88a8" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+  <path d="M524 92h143c19 0 34 15 34 34v43c0 19-15 34-34 34h-35l-48 31v-31h-60c-19 0-34-15-34-34v-43c0-19 15-34 34-34z" fill="#fff5d9" stroke="#8b6a3e" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M549 145h83m-83 22h55" stroke="#5d7a53" stroke-linecap="round" stroke-width="7"/>
+  <path d="M621 47c4 13 8 17 21 21-13 4-17 8-21 21-4-13-8-17-21-21 13-4 17-8 21-21z" fill="#e5b23a"/>
+  <path d="M103 62c3 10 6 13 16 16-10 3-13 6-16 16-3-10-6-13-16-16 10-3 13-6 16-16z" fill="#c7d4be"/>
+  <path d="M457 55c-7 15-18 23-34 25m-8 187c-17-11-27-21-31-37" fill="none" stroke="#8b6a3e" stroke-linecap="round" stroke-width="4"/>
+</svg>

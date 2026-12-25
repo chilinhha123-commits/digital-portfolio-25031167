@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-labelledby="title desc">
+  <title id="title">Sáng tạo infographic cùng AI</title>
+  <desc id="desc">Khung thiết kế với mặt trời, đồi xanh và tia sáng tạo sinh.</desc>
+  <rect width="800" height="300" rx="24" fill="#fff9e6"/>
+  <circle cx="398" cy="150" r="123" fill="#f9e8b8"/>
+  <g stroke="#e5b23a" stroke-linecap="round" stroke-width="8">
+    <path d="M398 24V8m0 284v-16M272 150h-20m292 0h-20M309 61l-15-15m208 208-15-15m0-178 15-15M294 269l15-15"/>
+  </g>
+  <rect x="306" y="61" width="184" height="188" rx="15" fill="#fff9e6" stroke="#5b5332" stroke-width="5"/>
+  <circle cx="398" cy="121" r="29" fill="#e5b23a"/>
+  <path d="M320 181c36-39 60-40 92-4 27-28 47-28 70-5v59H320z" fill="#c7d4be" stroke="#5d7a53" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M344 216h108m-87 14h67" stroke="#8b6a3e" stroke-linecap="round" stroke-width="5"/>
+  <path d="M176 91c4 13 8 17 21 21-13 4-17 8-21 21-4-13-8-17-21-21 13-4 17-8 21-21zm448 59c3 10 6 13 16 16-10 3-13 6-16 16-3-10-6-13-16-16 10-3 13-6 16-16z" fill="#e5b23a"/>
+  <path d="M225 220 268 177l13 13-43 43-19 6zm340-133c19-17 40-17 60 0m-30-30v60" fill="none" stroke="#6e88a8" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <circle cx="639" cy="186" r="9" fill="#c7d4be" stroke="#5b5332" stroke-width="3"/>
+  <circle cx="184" cy="191" r="8" fill="#c7d4be" stroke="#5b5332" stroke-width="3"/>
+</svg>
